@@ -1,16 +1,20 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_data_files
+
+datas = [('ico_img.png', '.'), ('ico_ico.png', '.'), ('ico_ico.ico', '.')]
+datas += collect_data_files('tkinterdnd2')
 
 
 a = Analysis(
     ['ICOGenerator.py'],
     pathex=[],
     binaries=[],
-    datas=[('ico_img.png', '.'), ('ico_ico.png', '.'), ('ico_ico.ico', '.')],
-    hiddenimports=['PIL', 'tkinterdnd2'],
+    datas=datas,
+    hiddenimports=['PIL', 'tkinterdnd2', 'PIL._tkinter_finder'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['unittest,test,pydoc,email,http,xml,html,ctypes,distutils,site,lib2to3,pdb,doctest,ensurepip,venv,turtledemo,tkinter.test,tkinter.dnd'],
+    excludes=[],
     noarchive=False,
     optimize=0,
 )
